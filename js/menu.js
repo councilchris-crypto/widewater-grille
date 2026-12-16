@@ -1,10 +1,33 @@
 (function () {
   "use strict";
 
-  function regularHoursStatus(now) {
+  var WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var WEEKDAY_LONG = {
+    Sun: "Sunday",
+    Mon: "Monday",
+    Tue: "Tuesday",
+    Wed: "Wednesday",
+    Thu: "Thursday",
+    Fri: "Friday",
+    Sat: "Saturday"
+  };
+  var OPEN_DAYS = { Wed: true, Thu: true, Fri: true, Sat: true, Sun: true };
+  var HOLIDAY_CLOSURES = {
+    "2026-12-24": "Christmas Eve",
+    "2026-12-25": "Christmas Day"
+  };
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function easternParts(now) {
     var fmt = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/New_York",
       weekday: "short",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
       hour: "2-digit",
       minute: "2-digit",
       hourCycle: "h23"
@@ -15,26 +38,63 @@
     });
     var hour = Number(parts.hour);
     if (hour === 24) hour = 0;
-    var mins = hour * 60 + Number(parts.minute);
-    var day = parts.weekday;
-    var openDays = { Wed: true, Thu: true, Fri: true, Sat: true, Sun: true };
+    return {
+      day: parts.weekday,
+      ymd: parts.year + "-" + parts.month + "-" + parts.day,
+      mins: hour * 60 + Number(parts.minute)
+    };
+  }
+
+  function addDays(ymd, days) {
+    var bits = ymd.split("-");
+    var dt = new Date(Date.UTC(Number(bits[0]), Number(bits[1]) - 1, Number(bits[2])) + days * 86400000);
+    return dt.getUTCFullYear() + "-" + pad2(dt.getUTCMonth() + 1) + "-" + pad2(dt.getUTCDate());
+  }
+
+  function weekdayShort(ymd) {
+    var bits = ymd.split("-");
+    return WEEKDAY_SHORT[new Date(Date.UTC(Number(bits[0]), Number(bits[1]) - 1, Number(bits[2]))).getUTCDay()];
+  }
+
+  function isServiceDay(ymd, day) {
+    return !!OPEN_DAYS[day] && !HOLIDAY_CLOSURES[ymd];
+  }
+
+  function nextOpenWhen(ymd) {
+    var i;
+    for (i = 1; i <= 14; i += 1) {
+      var nextYmd = addDays(ymd, i);
+      var nextDay = weekdayShort(nextYmd);
+      if (isServiceDay(nextYmd, nextDay)) {
+        return WEEKDAY_LONG[nextDay] + " at 6:00 AM";
+      }
+    }
+    return "Wednesday at 6:00 AM";
+  }
+
+  function regularHoursStatus(now) {
+    var info = easternParts(now);
     var openMin = 6 * 60;
     var closeMin = 15 * 60;
+    var closure = HOLIDAY_CLOSURES[info.ymd];
 
-    if (openDays[day] && mins >= openMin && mins < closeMin) {
-      return { open: true, day: day, text: "Open now · Closes at 3:00 PM" };
+    if (closure) {
+      return {
+        open: false,
+        day: info.day,
+        exception: true,
+        text: "Closed today · " + closure + " · Opens " + nextOpenWhen(info.ymd)
+      };
     }
 
-    var next = "Wednesday";
-    if (openDays[day] && mins < openMin) {
-      next = "today";
-    } else if (day === "Wed") next = "Thursday";
-    else if (day === "Thu") next = "Friday";
-    else if (day === "Fri") next = "Saturday";
-    else if (day === "Sat") next = "Sunday";
+    if (isServiceDay(info.ymd, info.day) && info.mins >= openMin && info.mins < closeMin) {
+      return { open: true, day: info.day, text: "Open now · Closes at 3:00 PM" };
+    }
 
-    var when = next === "today" ? "today at 6:00 AM" : next + " at 6:00 AM";
-    return { open: false, day: day, text: "Closed now · Opens " + when };
+    var when = isServiceDay(info.ymd, info.day) && info.mins < openMin
+      ? "today at 6:00 AM"
+      : nextOpenWhen(info.ymd);
+    return { open: false, day: info.day, text: "Closed now · Opens " + when };
   }
 
   function norm(value) {
@@ -217,7 +277,7 @@
     var info = regularHoursStatus(new Date());
     var statusEl = document.getElementById("hours-status");
     if (statusEl) {
-      statusEl.textContent = info.text + " · Regular hours";
+      statusEl.textContent = info.exception ? info.text : info.text + " · Regular hours";
       statusEl.classList.toggle("is-open", info.open);
       statusEl.classList.toggle("is-closed", !info.open);
     }

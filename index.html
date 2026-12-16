@@ -64,6 +64,36 @@
         "opens": "06:00",
         "closes": "15:00"
       }
+    ],
+    "specialOpeningHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2026-12-24",
+        "validThrough": "2026-12-24",
+        "opens": "00:00",
+        "closes": "00:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2026-12-25",
+        "validThrough": "2026-12-25",
+        "opens": "00:00",
+        "closes": "00:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2026-12-31",
+        "validThrough": "2026-12-31",
+        "opens": "06:00",
+        "closes": "15:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2027-01-01",
+        "validThrough": "2027-01-01",
+        "opens": "06:00",
+        "closes": "15:00"
+      }
     ]
   }
   </script>
@@ -111,7 +141,7 @@
             </p>
             <p class="hero-lead">Family-run American diner on Richmond Highway in Stafford. Breakfast, brunch, and lunch, made local, fresh, and homemade.</p>
             <p class="hero-hours">Wednesday–Sunday, 6:00 AM – 3:00 PM · Closed Monday &amp; Tuesday</p>
-            <p class="hero-holiday">Holiday and special hours: call <a href="tel:+15406280812">(540) 628-0812</a>.</p>
+            <p class="hero-holiday"><a href="#holiday-hours">Holiday hours</a>: closed Dec 24 and Dec 25, 2026. Open regular hours Dec 31, 2026 and Jan 1, 2027.</p>
             <p class="hero-badge"><span class="star" aria-hidden="true">★</span> 10% Military Discount <span class="star" aria-hidden="true">★</span></p>
             <div class="hero-actions">
               <a class="btn btn-red" href="tel:+15406280812">Call to Order: (540) 628-0812</a>
@@ -886,7 +916,31 @@
                 <tr data-day="Sun"><th scope="row">Sunday</th><td>6:00 AM – 3:00 PM</td></tr>
               </tbody>
             </table>
-            <p class="hours-note">Holiday and special hours can be confirmed by calling <a href="tel:+15406280812">(540) 628-0812</a>.</p>
+            <aside class="holiday-hours" id="holiday-hours" aria-labelledby="holiday-hours-heading">
+              <h3 id="holiday-hours-heading">Holiday hours</h3>
+              <table class="hours">
+                <caption class="visually-hidden">Holiday hours. Closed Thursday, December 24, 2026, Christmas Eve, and Friday, December 25, 2026, Christmas Day. Open regular hours, 6:00 AM to 3:00 PM, on Thursday, December 31, 2026, New Year's Eve, and Friday, January 1, 2027, New Year's Day.</caption>
+                <tbody>
+                  <tr class="is-closed">
+                    <th scope="row"><span class="holiday-date">Thu, Dec 24, 2026</span><span class="holiday-name">Christmas Eve</span></th>
+                    <td>Closed</td>
+                  </tr>
+                  <tr class="is-closed">
+                    <th scope="row"><span class="holiday-date">Fri, Dec 25, 2026</span><span class="holiday-name">Christmas Day</span></th>
+                    <td>Closed</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="holiday-date">Thu, Dec 31, 2026</span><span class="holiday-name">New Year's Eve</span></th>
+                    <td>6:00 AM – 3:00 PM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="holiday-date">Fri, Jan 1, 2027</span><span class="holiday-name">New Year's Day</span></th>
+                    <td>6:00 AM – 3:00 PM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </aside>
+            <p class="hours-note">Other holiday and special hours can be confirmed by calling <a href="tel:+15406280812">(540) 628-0812</a>.</p>
             <address class="address-block">
               <a href="https://www.google.com/maps/search/?api=1&amp;query=3846+Richmond+Hwy,+Stafford,+VA+22554">3846 Richmond Hwy<br>Stafford, VA 22554</a>
             </address>
@@ -917,7 +971,8 @@
       <address>3846 Richmond Hwy, Stafford, VA 22554</address>
       <p><a href="tel:+15406280812">(540) 628-0812</a></p>
       <p>Wednesday–Sunday, 6:00 AM – 3:00 PM. Closed Monday and Tuesday.</p>
-      <p>Holiday and special hours can be confirmed by calling <a href="tel:+15406280812">(540) 628-0812</a>.</p>
+      <p><a href="#holiday-hours">Holiday hours</a>: closed Dec 24 and Dec 25, 2026. Open regular hours Dec 31, 2026 and Jan 1, 2027.</p>
+      <p>Other holiday and special hours can be confirmed by calling <a href="tel:+15406280812">(540) 628-0812</a>.</p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#menu">Menu</a>
         <a href="#coffee">Coffee</a>

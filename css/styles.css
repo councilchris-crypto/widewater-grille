@@ -1049,6 +1049,39 @@ a:hover {
   font-weight: 700;
 }
 
+.holiday-hours {
+  margin: 0.95rem 0 0;
+  padding: 0.7rem 0.85rem 0.35rem;
+  background: var(--white);
+  border: 1.5px solid var(--navy);
+  border-top: 4px solid var(--red);
+}
+
+.holiday-hours h3 {
+  margin: 0 0 0.15rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-align: left;
+  color: var(--navy);
+}
+
+.holiday-date,
+.holiday-name {
+  display: block;
+}
+
+.holiday-name {
+  margin-top: 0.05rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.holiday-hours tr:not(.is-closed) .holiday-name {
+  color: var(--muted);
+}
+
 .hours-note,
 .route-note {
   margin: 0.75rem 0 0;
