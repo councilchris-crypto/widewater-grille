@@ -35,10 +35,10 @@
   function render() {
     var playing = isPlaying();
     button.setAttribute("aria-pressed", playing ? "true" : "false");
-    button.setAttribute("aria-label", playing ? "Pause diner song" : "Play diner song");
-    button.setAttribute("title", playing ? "Pause diner song" : "Play diner song");
+    button.setAttribute("aria-label", playing ? "Pause the Widewater Grille Song" : "Play the Widewater Grille Song");
+    button.setAttribute("title", playing ? "Pause the Widewater Grille Song" : "Play the Widewater Grille Song");
     button.classList.toggle("is-playing", playing);
-    label.textContent = playing ? "Pause song" : "Play song";
+    label.textContent = playing ? "Pause the Widewater Grille Song" : "Play the Widewater Grille Song";
   }
 
   function playSong() {
