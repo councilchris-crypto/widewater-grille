@@ -1202,6 +1202,112 @@ a:hover {
   font-size: 0.88rem;
 }
 
+.song-toggle {
+  position: fixed;
+  right: max(0.7rem, env(safe-area-inset-right));
+  bottom: max(0.7rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  max-width: calc(100vw - 1.4rem);
+  padding: 0.38rem 0.78rem 0.38rem 0.55rem;
+  border: 2px solid var(--red);
+  background: var(--navy-deep);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(20, 43, 79, 0.28);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.song-toggle:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.song-toggle:focus-visible {
+  outline-color: var(--red);
+  outline-offset: 3px;
+}
+
+.song-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 auto;
+}
+
+.song-toggle-icon svg {
+  display: block;
+}
+
+.song-toggle-icon .song-icon-pause,
+.song-toggle.is-playing .song-icon-play {
+  display: none;
+}
+
+.song-toggle.is-playing .song-icon-pause {
+  display: block;
+}
+
+.song-toggle.is-playing {
+  background: var(--cream);
+  color: var(--navy-deep);
+  border-color: var(--navy);
+}
+
+.song-toggle.is-playing:hover {
+  background: var(--white);
+  color: var(--navy-deep);
+}
+
+.site-footer .footer-body {
+  padding-bottom: 4.6rem;
+}
+
+@media (max-width: 719px) {
+  .song-toggle {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .song-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hero-links {
+    padding-right: 2.85rem;
+  }
+
+  .item-row {
+    padding-right: 3.15rem;
+  }
+
+  .hero {
+    padding-bottom: 3.2rem;
+  }
+}
+
 @media (max-width: 420px) {
   .site-nav {
     flex-wrap: wrap;
@@ -1342,7 +1448,9 @@ a:hover {
   .loc-actions,
   .coffee-actions,
   .groups,
-  .map-wrap {
+  .map-wrap,
+  .song-toggle,
+  #diner-song {
     display: none !important;
   }
 
