@@ -196,6 +196,7 @@
       <a href="#location">Location &amp; Hours</a>
       <a href="#groups">Group Orders</a>
       <a href="#faq">FAQ</a>
+      <a href="#email-list">Email List</a>
     </nav>
     <div class="mil-ribbon">
       <span class="star" aria-hidden="true">★</span>10% Military Discount<span class="star" aria-hidden="true">★</span>
@@ -1103,6 +1104,40 @@
         </div>
       </div>
     </section>
+
+    <section class="block email-list" id="email-list" aria-labelledby="email-list-heading">
+      <div class="wrap">
+        <div class="email-list-card">
+          <h2 id="email-list-heading">Join the Widewater Grille Email List</h2>
+          <p class="section-intro">Get weekly specials and diner updates from Stafford's favorite breakfast and lunch spot. Unsubscribe anytime.</p>
+          <form class="email-form" id="email-signup-form" action="https://formsubmit.co/420c7a640400154b21e1d9b4cb958ded" method="POST">
+            <input type="hidden" name="_subject" value="New Widewater Grille Diner Email Signup">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://widewatergrille.com/?signup=thanks#email-list">
+            <input type="hidden" name="_url" value="https://widewatergrille.com/#email-list">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="email-fields">
+              <div class="email-field">
+                <label for="email-first-name">First name <span class="email-optional">(optional)</span></label>
+                <input id="email-first-name" name="name" type="text" autocomplete="given-name" maxlength="80">
+              </div>
+              <div class="email-field">
+                <label for="email-address">Email <span class="email-required">required</span></label>
+                <input id="email-address" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="email-consent email-status">
+              </div>
+            </div>
+            <p class="email-consent" id="email-consent">Occasional specials and diner updates from Widewater Grille. Reply STOP or unsubscribe anytime.</p>
+            <button class="btn btn-red email-submit" type="submit" id="email-submit">Join the email list</button>
+            <p class="email-status" id="email-status" role="status" aria-live="polite" hidden></p>
+          </form>
+          <p class="email-success" id="email-success" hidden>You're on the list! Thanks for signing up for Widewater Grille updates.</p>
+          <noscript>
+            <p class="email-noscript">This form works without JavaScript. After you submit, you will return to this page.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -1124,6 +1159,7 @@
         <a href="#location">Location &amp; Hours</a>
         <a href="#groups">Group Orders</a>
         <a href="#faq">FAQ</a>
+        <a href="#email-list">Email List</a>
         <a href="assets/widewater-grille-menu.pdf" target="_blank" rel="noopener noreferrer">Download / Print Full Menu (PDF)<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a href="https://www.clover.com/online-ordering/widewater-grille-stafford" target="_blank" rel="noopener noreferrer">Order Online<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a href="https://www.doordash.com/store/widewater-grille-25986440/" target="_blank" rel="noopener noreferrer">DoorDash<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -1137,5 +1173,6 @@
   </noscript>
   <script src="js/menu.js" defer></script>
   <script src="js/song.js" defer></script>
+  <script src="js/email-list.js" defer></script>
 </body>
 </html>
