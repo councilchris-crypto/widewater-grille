@@ -1187,6 +1187,14 @@ a:hover {
   margin-top: 1rem;
 }
 
+.groups a {
+  color: var(--cream);
+}
+
+.groups a:hover {
+  color: var(--white);
+}
+
 .loc-grid {
   display: grid;
   gap: 1.25rem;
@@ -1643,6 +1651,237 @@ a:hover {
   }
 }
 
+.page-hero {
+  padding-top: 1rem;
+}
+
+.page-hero .frame-inner {
+  text-align: left;
+}
+
+.page-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--red-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-hero h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+.page-lead {
+  margin: 0.85rem 0 0;
+  max-width: 44rem;
+  color: var(--navy-deep);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.page-meta {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.last-updated {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+}
+
+.jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.3rem 0.7rem;
+  border: 1.5px solid var(--navy);
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.jump-nav a:hover {
+  background: var(--pale);
+  color: var(--navy-deep);
+}
+
+.page-copy {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.page-copy p,
+.page-copy ul {
+  margin: 0.7rem 0 0;
+}
+
+.page-copy h2 {
+  margin-top: 0;
+}
+
+.page-copy h3 {
+  margin: 1.15rem 0 0.35rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.22rem;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.page-copy .section-intro {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.answer-ready {
+  margin: 1rem 0 0;
+  padding: 0.95rem 0.95rem 0.9rem;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-left: 5px solid var(--red);
+}
+
+.answer-ready h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.answer-ready p {
+  margin: 0.4rem 0 0;
+}
+
+.menu-group {
+  margin-top: 1.6rem;
+}
+
+.menu-group > h2 {
+  margin-bottom: 0.55rem;
+}
+
+.menu-group-note {
+  max-width: 40rem;
+  margin: 0 auto 0.85rem;
+  text-align: center;
+  color: var(--ink);
+}
+
+.menu-group > h3,
+.centered-subhead {
+  margin: 1.1rem 0 0.55rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+  color: var(--navy);
+}
+
+.featured-menu-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.page-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 26rem;
+  margin: 1.1rem auto 0;
+}
+
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1rem;
+  margin: 1rem auto 0;
+  max-width: 44rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dish-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dish-card {
+  padding: 0.95rem 0.95rem 0.9rem;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-top: 5px solid var(--red);
+}
+
+.dish-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+
+.dish-card .amount {
+  display: inline-block;
+  margin: 0.25rem 0;
+}
+
+.dish-card p {
+  margin: 0.25rem 0 0;
+}
+
+.page-photo {
+  margin: 1.15rem auto 0;
+  max-width: 40rem;
+}
+
+@media (min-width: 720px) {
+  .featured-menu-grid,
+  .dish-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-actions {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+  }
+
+  .page-actions .btn {
+    min-width: 16rem;
+  }
+}
+
+@media (min-width: 860px) {
+  .featured-menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media print {
   .site-header,
   .skip-link,
@@ -1657,7 +1896,9 @@ a:hover {
   .song-toggle,
   #diner-song,
   .email-form,
-  .email-noscript {
+  .email-noscript,
+  .jump-nav,
+  .page-actions {
     display: none !important;
   }
 

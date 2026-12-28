@@ -186,6 +186,15 @@
       section.hidden = !anyVisible;
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll(".menu-group"), function (group) {
+      group.hidden = !group.querySelector(".menu-section:not([hidden])");
+      Array.prototype.forEach.call(group.querySelectorAll(":scope > h3"), function (heading) {
+        var next = heading.nextElementSibling;
+        while (next && next.tagName === "H3") next = next.nextElementSibling;
+        heading.hidden = !(next && next.classList.contains("menu-section") && !next.hidden);
+      });
+    });
+
     var total = shownItems + shownExtras;
     var allHits = 0;
     if (query && category !== "all" && total === 0) {
@@ -287,14 +296,21 @@
 
   function watchNav() {
     var links = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
-    var targets = links.map(function (link) {
-      return document.querySelector(link.getAttribute("href"));
-    }).filter(Boolean);
+    var hashLinks = [];
+    var targets = [];
+    links.forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      hashLinks.push(link);
+      targets.push(target);
+    });
     if (!("IntersectionObserver" in window) || !targets.length) return;
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        links.forEach(function (link) {
+        hashLinks.forEach(function (link) {
           if (link.getAttribute("href") === "#" + entry.target.id) {
             link.setAttribute("aria-current", "true");
           } else {
