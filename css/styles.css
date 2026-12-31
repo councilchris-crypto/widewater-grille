@@ -1859,6 +1859,60 @@ a:hover {
   max-width: 40rem;
 }
 
+.price-table-wrap {
+  overflow-x: auto;
+  margin: 1rem auto 0;
+  max-width: 52rem;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border: 2px solid var(--navy);
+}
+
+.price-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.45rem;
+}
+
+.price-table th,
+.price-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.price-table thead th {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.price-table tbody th {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.price-table td.amount,
+.price-table th.amount {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table .note {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+
 @media (min-width: 720px) {
   .featured-menu-grid,
   .dish-list {
